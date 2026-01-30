@@ -4,6 +4,9 @@ server:
 spring:
   application:
     name: recebedor-pedidos
+  threads:
+    virtual:
+      enabled: true
   rabbitmq:
     host: ${RABBITMQ_HOST:localhost}
     port: ${RABBITMQ_PORT:5672}
