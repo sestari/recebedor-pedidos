@@ -1,4 +1,4 @@
-package br.com.gerenciadorpedidos.recebedor.dto;
+package br.com.gerenciadorpedidos.recebedor.event;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -14,17 +14,25 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class PedidoMensagem implements Serializable {
+public class PedidoRecebidoEvent implements Serializable {
 
     private String idExterno;
     private LocalDateTime dataRecebimento;
-    private List<ItemMensagem> itens;
+    private List<ItemEvent> itens;
+
+    public static PedidoRecebidoEvent criar(String idExterno, LocalDateTime dataRecebimento, List<ItemEvent> itens) {
+        return PedidoRecebidoEvent.builder()
+                .idExterno(idExterno)
+                .dataRecebimento(dataRecebimento)
+                .itens(itens)
+                .build();
+    }
 
     @Data
     @Builder
     @NoArgsConstructor
     @AllArgsConstructor
-    public static class ItemMensagem implements Serializable {
+    public static class ItemEvent implements Serializable {
         private String idProduto;
         private String nomeProduto;
         private Integer quantidade;

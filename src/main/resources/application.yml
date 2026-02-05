@@ -14,8 +14,10 @@ spring:
     password: ${RABBITMQ_PASSWORD:guest}
 
 rabbitmq:
-  fila:
-    pedidos: fila.pedidos
+  exchange:
+    pedidos: pedidos.exchange
+  routing-key:
+    pedido-recebido: pedido.recebido
 
 springdoc:
   api-docs:
